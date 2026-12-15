@@ -12,7 +12,8 @@ class TestMoodTracker(unittest.TestCase):
     def test_health(self):
         r = self.client.get("/health")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.get_json()["status"], "ok")
+        self.assertTrue(r.is_json)
+        self.assertEqual(r.get_json(), {"status": "ok"})
 
     def test_index(self):
         r = self.client.get("/")
